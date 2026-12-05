@@ -9,6 +9,10 @@
 [![Email](https://img.shields.io/badge/Email-s.deepakkarthikeyan%40gmail.com-10B981?style=for-the-badge&logo=gmail&logoColor=white)](mailto:s.deepakkarthikeyan@gmail.com)
 [![Phone](https://img.shields.io/badge/Contact-%2B91%2073971%2005221-F59E0B?style=for-the-badge&logo=whatsapp&logoColor=white)](tel:+917397105221)
 
+<br /><br />
+
+<img src="./assets/neofetch-terminal.svg" alt="Neofetch ASCII Portrait and Engineering Telemetry Terminal for S. Deepak Karthikeyan" width="100%" />
+
 </div>
 
 ---
