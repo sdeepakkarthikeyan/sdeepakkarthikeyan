@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="Animated Single-Line Substation Power Flow and Protection Diagram">
+  <defs>
+    <pattern id="subGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#38bdf8" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+    <style>
+      .flow-line { stroke-dasharray: 8 6; animation: flowDash 1s linear infinite; }
+      .relay-blink { animation: relayGlow 2.4s ease-in-out infinite; }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -28; }
+      }
+      @keyframes relayGlow {
+        0%, 100% { stroke-opacity: 1; fill-opacity: 0.22; }
+        50% { stroke-opacity: 0.45; fill-opacity: 0.08; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="220" rx="14" fill="#070d18" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.5" />
+  <rect width="900" height="220" rx="14" fill="url(#subGrid)" />
+
+  <text x="24" y="28" fill="#38bdf8" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700">
+    LIVE SUBSTATION SINGLE-LINE ARCHITECTURE // 11 kV GEN → 110 kV TRANSMISSION → PROTECTION &amp; FEEDERS
+  </text>
+
+  <!-- 11kV Generator -->
+  <circle cx="72" cy="118" r="26" fill="#0c192c" stroke="#38bdf8" stroke-width="2.5" />
+  <text x="72" y="123" text-anchor="middle" fill="#38bdf8" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700">G</text>
+  <text x="72" y="162" text-anchor="middle" fill="#94a3b8" font-family="Consolas, monospace" font-size="10.5">11 kV GEN</text>
+
+  <!-- Gen to Transformer -->
+  <line x1="98" y1="118" x2="175" y2="118" stroke="#38bdf8" stroke-width="3" />
+  <line class="flow-line" x1="98" y1="118" x2="175" y2="118" stroke="#e0f2fe" stroke-width="1.8" />
+
+  <!-- Step-up Transformer -->
+  <circle cx="195" cy="118" r="18" fill="none" stroke="#10b981" stroke-width="2.5" />
+  <circle cx="218" cy="118" r="18" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+  <text x="206" y="156" text-anchor="middle" fill="#94a3b8" font-family="Consolas, monospace" font-size="10.5">11/110 kV TX</text>
+
+  <!-- HV Transmission Line -->
+  <line x1="236" y1="118" x2="408" y2="118" stroke="#38bdf8" stroke-width="3.5" />
+  <line class="flow-line" x1="236" y1="118" x2="408" y2="118" stroke="#ffffff" stroke-width="2" />
+  <text x="322" y="103" text-anchor="middle" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11" font-weight="600">110 kV HV LINE</text>
+
+  <!-- Traveling Energy Packet -->
+  <circle r="4.5" fill="#38bdf8">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M 98 118 L 408 118" />
+  </circle>
+
+  <!-- 110 kV Busbar -->
+  <rect x="408" y="54" width="9" height="128" rx="4" fill="#38bdf8" />
+  <text x="412" y="45" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="10.5">110 kV BUS</text>
+
+  <!-- Feeder 1: Protection & Solar -->
+  <line x1="417" y1="82" x2="505" y2="82" stroke="#10b981" stroke-width="2.6" />
+  <rect x="505" y="66" width="66" height="32" rx="6" fill="#062c22" stroke="#10b981" stroke-width="2" />
+  <text x="538" y="86" text-anchor="middle" fill="#34d399" font-family="Consolas, monospace" font-size="11" font-weight="700">CB1:IN</text>
+  <line x1="571" y1="82" x2="705" y2="82" stroke="#10b981" stroke-width="2.6" />
+  <line class="flow-line" x1="571" y1="82" x2="705" y2="82" stroke="#ecfdf5" stroke-width="1.6" />
+
+  <!-- ANSI 50/51 Relay -->
+  <rect class="relay-blink" x="602" y="46" width="76" height="22" rx="5" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.4" />
+  <text x="640" y="61" text-anchor="middle" fill="#fbbf24" font-family="Consolas, monospace" font-size="10" font-weight="700">50/51 ARMED</text>
+  <line x1="640" y1="68" x2="640" y2="82" stroke="#f59e0b" stroke-dasharray="3 3" stroke-width="1.2" />
+
+  <rect x="705" y="58" width="166" height="48" rx="8" fill="#0c192c" stroke="#10b981" stroke-width="1.8" />
+  <text x="788" y="79" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700">SOLAR &amp; GRID FEEDER</text>
+  <text x="788" y="96" text-anchor="middle" fill="#34d399" font-family="Consolas, monospace" font-size="10">TRACKING • FAULT MONITOR</text>
+
+  <!-- Feeder 2: EV & Embedded -->
+  <line x1="417" y1="154" x2="505" y2="154" stroke="#a78bfa" stroke-width="2.6" />
+  <rect x="505" y="138" width="66" height="32" rx="6" fill="#18122b" stroke="#a78bfa" stroke-width="2" />
+  <text x="538" y="158" text-anchor="middle" fill="#c4b5fd" font-family="Consolas, monospace" font-size="11" font-weight="700">CB2:IN</text>
+  <line x1="571" y1="154" x2="705" y2="154" stroke="#a78bfa" stroke-width="2.6" />
+  <line class="flow-line" x1="571" y1="154" x2="705" y2="154" stroke="#f5f3ff" stroke-width="1.6" />
+
+  <rect x="705" y="130" width="166" height="48" rx="8" fill="#0c192c" stroke="#a78bfa" stroke-width="1.8" />
+  <text x="788" y="151" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700">EV &amp; EMBEDDED NODE</text>
+  <text x="788" y="168" text-anchor="middle" fill="#c4b5fd" font-family="Consolas, monospace" font-size="10">ARDUINO • RPi • IOT</text>
+
+  <circle r="4" fill="#10b981">
+    <animateMotion dur="1.7s" repeatCount="indefinite" path="M 417 82 L 705 82" />
+  </circle>
+  <circle r="4" fill="#a78bfa">
+    <animateMotion dur="1.9s" repeatCount="indefinite" path="M 417 154 L 705 154" />
+  </circle>
+</svg>
